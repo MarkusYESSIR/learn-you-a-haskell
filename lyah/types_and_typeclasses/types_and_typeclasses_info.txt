@@ -52,4 +52,14 @@ All in All a type variable is a variable that can represent any type, doesn't ha
 ==================================================================================
 TYPE CLASSES
 ==================================================================================
+type classes are a way of defining the type behavior of more than one type variable. it is written like this: (Eq a) => a. Notice that we use => instead of -> 
+for type classes. Eq bruges to denote any equality operations. So the return type will always be a boolean. If we take the type of (==), which is the equality 
+operator, we get: (==) :: (Eq a) => a -> a -> Bool. 
+It sets the typeclasses of the two variables to Eq, and returns a bool. All standard Haskell types except IO, which I will cover later is of type Eq.
+The (/=) is the inverse of (==). It checks if something is not equal. duh.
 
+Ord: Ord is for Ordering. all functions that orders something is part of this typeclass, this includes Eq. But it also icludes GT (greater than) and LS (less than)
+
+the Ord typleclass covers, <, > <=, and >=. 
+
+Enum: Enum describes a class that is sequantially ordered like a list. Like succ and pred, which gives the proceeding or succesor Num or Char
