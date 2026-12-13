@@ -3,7 +3,9 @@ double :: Num a => a -> a
 double x = x + x
 -- quadruble uses that nestet function to qadruble the input. Funciton within a funciton
 quadruple :: Num a => a -> a
-quadruple x = double (double x)
+quadruple x = 
+    double (double x)
+
 -- Function that triples an input
 triple :: Num a => a -> a
 triple x = x * 3
