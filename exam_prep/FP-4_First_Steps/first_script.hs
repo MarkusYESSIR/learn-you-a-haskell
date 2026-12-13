@@ -13,4 +13,13 @@ triple x = x * 3
 ninefold :: Num a => a -> a
 ninefold x = triple (triple x)
 
+myFactorial n = product [1..n]
 
+-- added error message as you cannot divide by 0:)
+myAverage [] = error "cannot divide by zero"
+myAverage x = 
+    sum x `div` length x
+
+myLast (x) = 
+    drop (length x) - 1
+    
