@@ -33,3 +33,13 @@ myLength (_:xs) = 1 + myLength xs
 -- (+) :: Num a => a -> a -> a
 
 -- Num a => being the class constraint
+swapFirstTwo [] = []
+swapFirstTwo [x] = []
+swapFirstTwo (x:y:zs) = y : x : zs
+
+
+doubleAll [] = []
+doubleAll (x:xs) = x*2 : doubleAll xs
+
+last2 [x] = x
+last2 (_:xs) = last2 xs
