@@ -1,3 +1,5 @@
+import Control.Monad (when)
+
 -- ==========================================================================
 -- Short exercises
 -- ==========================================================================
@@ -75,6 +77,7 @@ pm (_ : xs) = xs
 -- =========================================================================
 -- It's that cool stuff, when you deconstruct a list on the left side of "=" via :, such as (x:xs), or (x:y:zs), to isolate specific entries.
 
+-- >>>
 myHead :: [a] -> a
 myHead (x : _) = x
 
@@ -92,7 +95,7 @@ myTail (_ : xs) = xs
 -- they are declared via the \ inside (). E.g., (\x -> x + +)
 -- When writing currying functions such as: add x y = x + y, whats actually happening behind the scene is (\x -> (\y -> x + y))
 -- the lamda x is called on lambda y, which add x and y
-
+-- >>>
 add :: (Num a) => a -> a -> a
 add = (\x -> (\y -> x + y))
 
@@ -107,3 +110,6 @@ timeTwo (x : xs) = (\a -> (* 2) a) x : timeTwo xs
 -- =========================================================================
 -- convert an infix operator to a prefix by putting it in (), like 2 + 2, can be written as (+) 2 2. this turns it into a curried function.
 incR x = (+ 1) x
+
+-- >>>
+foo x = (+ 1) x
