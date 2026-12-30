@@ -1,4 +1,4 @@
-import Distribution.Parsec (zeroPos)
+import GHC.Toolchain (MergeObjs (mergeObjsSupportsResponseFiles))
 
 myProduct :: (Num a) => [a] -> a
 myProduct [] = 1
@@ -26,3 +26,27 @@ quicksort (x : xs) = quicksort ys ++ [x] ++ quicksort zs
  where
   ys = [y | y <- xs, y <= x]
   zs = [z | z <- xs, z > x]
+
+append :: [a] -> [a] -> [a]
+append [] ys = ys
+append (x : xs) ys = x : append xs ys
+
+qReverse :: [a] -> [a]
+qReverse [] = []
+qReverse (x : xs) = append (qReverse xs) [x]
+
+-- takes [1..3] gives append (append (qReverse [2,3]) [1] )
+-- this procedure is followed on each step
+-- [] just gives empty list
+-- [x] gives [x], as it:
+--                       append (qReverse []) [x]
+--                       append [] [x]
+--                       = [x]
+
+qConcat :: [[a]] -> [a]
+qConcat [] = []
+qConcat (xs : xss) = append xs (qConcat xss)
+
+qMerge :: (Ord a) => [a] -> [a] -> [a]
+qMerge [] ys = quicksort ys
+qMerge xs ys = quicksort (append xs ys)
