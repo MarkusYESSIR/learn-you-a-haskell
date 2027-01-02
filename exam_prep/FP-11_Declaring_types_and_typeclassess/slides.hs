@@ -56,10 +56,13 @@ area :: Shape -> Float
 area (Circle r) = 3.14 * r ^ 2
 area (Rect x y) = x * y
 
-data Maybe a = Nothin | Just a
+data Maybe a = Nothing | Just a
 
 data Nat = Zero | Succ Nat deriving (Show, Eq)
 
 nat2Int :: Nat -> Int
 nat2Int Zero = 0
 nat2Int (Succ n) = 1 + nat2Int n
+
+myNat :: Nat
+myNat = Succ (Succ (Zero))

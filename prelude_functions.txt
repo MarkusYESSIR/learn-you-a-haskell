@@ -1,0 +1,29 @@
+🛠️ Function,📝 Type Signature,🔍 What it does / Exam Use Case
+
+map,(a -> b) -> [a] -> [b], "Applies a function to every element in a list (e.g., mapping totalSize across subcomponents)."
+
+filter,(a -> Bool) -> [a] -> [a], Keeps only the elements in a list that satisfy a given condition.
+
+foldr,(a -> b -> b) -> b -> [a] -> b, Right-associative fold; used to reduce a list down to a single value by combining elements from right to left (great for custom norm or sum definitions).
+
+foldl,(a -> b -> a) -> a -> [b] -> a, Left-associative fold; used to accumulate results from left to right.
+
+any,(a -> Bool) -> [a] -> Bool, Returns True if at least one element in a list satisfies the predicate (crucial for tree searches like containsKey).
+
+all,(a -> Bool) -> [a] -> Bool, Returns True if all elements in a list satisfy the predicate.
+
+sum,Num a => [a] -> a, Adds up all numbers in a list (used heavily in our component size calculations).
+
+maximum,Ord a => [a] -> a, Finds the largest element in a non-empty list (hinted for finding max values in trees like maxval).
+
+Minimum: Does the opposite of maximum
+
+zip,"[a] -> [b] -> [(a, b)]", Pairs up elements from two lists side by side.
+
+zipWith,(a -> b -> c) -> [a] -> [b] -> [c], Combines two lists element-by-element using a custom function instead of just making tuples.
+
+reads,ReadS a => ReadS a, Parses a string into a value (used with Maybe and do-notation for reading numbers safely like readNumber).
+
+max: When given two numbers it returns the largest
+
+min: Does the opposite of max

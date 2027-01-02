@@ -37,3 +37,5 @@ parim x ys = map (\y -> (x, y)) (filter (\y -> y /= x) ys)
 data Coin = Head | Tail
 
 data Shape = Circle Float | Rect Float Float
+
+data WNTree = Node Int 
